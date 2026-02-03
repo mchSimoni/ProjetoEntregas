@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="description" content="App de roteirização de entregas - Otimize suas rotas">
+    <title>DeliRoute - Roteirização de Entregas</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23FF6B35' width='180' height='180'/><text x='50%' y='50%' font-size='120' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>D</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🚚 DeliRoute</h1>
+                <p class="header-subtitle">Otimize suas rotas de entrega</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Form Section -->
+            <section id="form-section" class="section active">
+                <div class="form-container">
+                    <form id="rota-form">
+                        <!-- Origem -->
+                        <div class="form-group">
+                            <label for="origem">
+                                <span class="label-icon">📍</span>
+                                Endereço de Origem
+                            </label>
+                            <input 
+                                type="text" 
+                                id="origem" 
+                                placeholder="Ex: Av. Paulista, 1000, São Paulo, SP"
+                                required
+                            >
+                        </div>
+
+                        <!-- Destinos -->
+                        <div class="form-group">
+                            <label for="destinos">
+                                <span class="label-icon">📦</span>
+                                Destinos (um por linha)
+                            </label>
+                            <textarea 
+                                id="destinos" 
+                                placeholder="Rua da Consolação, 200, São Paulo, SP&#10;Praça da Sé, São Paulo, SP&#10;Avenida Ibirapuera, São Paulo, SP"
+                                rows="6"
+                                required
+                            ></textarea>
+                            <small class="form-help">Cole ou digite os endereços dos destinos, um por linha</small>
+                        </div>
+
+                        <!-- Button -->
+                        <button type="submit" class="btn-primary btn-large" id="btn-gerar">
+                            <span class="btn-icon">⚡</span>
+                            Gerar Rota
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading-section" class="section">
+                <div class="loading-container">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Otimizando rota...</p>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result-section" class="section">
+                <div class="result-container">
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-distance">0 km</div>
+                            <div class="stat-label">Distância Total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-time">0 min</div>
+                            <div class="stat-label">Tempo Estimado</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-stops">0</div>
+                            <div class="stat-label">Paradas</div>
+                        </div>
+                    </div>
+
+                    <!-- Route -->
+                    <h2 class="section-title">Ordem de Entrega</h2>
+                    <div class="route-list" id="route-list">
+                        <!-- Items serão adicionados aqui via JS -->
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="actions">
+                        <a href="#" id="btn-maps" class="btn-secondary btn-maps" target="_blank">
+                            <span class="btn-icon">🗺️</span>
+                            Ver no Google Maps
+                        </a>
+                        <button class="btn-secondary" id="btn-novo">
+                            <span class="btn-icon">➕</span>
+                            Nova Rota
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="section">
+                <div class="error-container">
+                    <div class="error-icon">⚠️</div>
+                    <h2>Oops!</h2>
+                    <p id="error-message">Algo deu errado. Tente novamente.</p>
+                    <button class="btn-primary" id="btn-retry">
+                        <span class="btn-icon">🔄</span>
+                        Tentar Novamente
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>DeliRoute &copy; 2026 | Sistema de Roteirização Inteligente</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

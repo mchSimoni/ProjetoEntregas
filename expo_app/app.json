@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "DeliRoute",
+    "slug": "deliroute",
+    "version": "1.0.0",
+    "sdkVersion": "48.0.0",
+    "platforms": ["android", "ios", "web"],
+    "entryPoint": "./App.js"
+  }
+}
